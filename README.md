@@ -1,38 +1,33 @@
-Cluster Hadoop com Docker - FIAP 🐘🐳
-Este projeto consiste na implementação de um ecossistema Hadoop (HDFS e YARN) utilizando Docker. Ele foi desenvolvido como parte das atividades acadêmicas da FIAP, com base na estrutura fornecida pelo Prof. Leandro Romualdo, mas expandido com fluxos práticos de ingestão de dados e manipulação de arquivos via CLI.
+# Cluster Hadoop com Docker - FIAP 🐘🐳
 
-🚀 Objetivo
-Configurar um ambiente distribuído funcional para processamento de Big Data, permitindo o armazenamento de arquivos no HDFS e a preparação para execução de jobs MapReduce.
+Este projeto consiste na implementação de um ecossistema **Hadoop (HDFS e YARN)** utilizando **Docker**. Ele foi desenvolvido como parte das atividades acadêmicas da **FIAP**, com base na estrutura fornecida pelo **Prof. Leandro Romualdo**, mas expandido com fluxos práticos de ingestão de dados e manipulação de arquivos via CLI.
 
-🛠️ Tecnologias Utilizadas
-Hadoop 3.2.1: Framework para armazenamento e processamento distribuído.
+## 🚀 Objetivo
+Configurar um ambiente distribuído funcional para processamento de **Big Data**, permitindo o armazenamento de arquivos no HDFS e a preparação para execução de jobs **MapReduce**.
 
-Docker & Docker Compose: Para orquestração e isolamento dos serviços em containers.
+## 🛠️ Tecnologias Utilizadas
+* **Hadoop 3.2.1**: Framework para armazenamento e processamento distribuído.
+* **Docker & Docker Compose**: Para orquestração e isolamento dos serviços em containers.
+* **Linux (Bash/Shell)**: Automação e manipulação do sistema de arquivos distribuído.
+* **Git**: Controle de versão e gestão do ciclo de vida do projeto.
 
-Linux (Bash/Shell): Automação e manipulação do sistema de arquivos distribuído.
-
-Git: Controle de versão e gestão do ciclo de vida do projeto.
-
-🏗️ Estrutura do Cluster
+## 🏗️ Estrutura do Cluster
 O ambiente é composto pelos seguintes serviços integrados:
 
-Namenode: O "cérebro" que gerencia o namespace e metadados do HDFS.
+* **Namenode**: O "cérebro" que gerencia o namespace e metadados do HDFS.
+* **Datanode**: Responsável por armazenar fisicamente os blocos de dados.
+* **ResourceManager & NodeManager**: Componentes do **YARN** para gestão de recursos e agendamento de tarefas.
+* **HistoryServer**: Armazena o histórico de execução de tarefas concluídas.
 
-Datanode: Responsável por armazenar fisicamente os blocos de dados.
+## 📂 Guia de Execução e Ingestão de Dados
 
-ResourceManager & NodeManager: Componentes do YARN para gestão de recursos e agendamento de tarefas.
-
-HistoryServer: Armazena o histórico de execução de tarefas concluídas.
-
-📂 Guia de Execução e Ingestão de Dados
-1. Subindo o Ambiente
+### 1. Subindo o Ambiente
 Certifique-se de estar na pasta do projeto e execute:
 
-Bash
+```bash
 docker-compose up -d
 2. Preparação e Movimentação de Arquivos (Host -> Container)
-Para processar dados, é necessário mover os arquivos do Windows para o ambiente Linux isolado do Docker.
-Neste laboratório, preparamos o código (WordCount.jar) e o dataset (input.txt):
+Para processar dados, é necessário mover os arquivos do Windows para o ambiente Linux isolado do Docker. Neste laboratório, preparamos o código (WordCount.jar) e o dataset (input.txt):
 
 Bash
 # Transferindo o binário (JAR) e o dado (TXT) para o Namenode
@@ -61,7 +56,3 @@ Administração de Dados: Gestão de volumes, permissões e movimentação de ar
 
 DevOps Workflow: Fluxo completo de desenvolvimento com Git, incluindo resolução de conflitos de merge e sincronização entre repositórios locais e remotos.
 
-Resiliência de Dados: Entendimento prático de como o Hadoop replica blocos de dados para garantir alta disponibilidade.
-
-🤝 Créditos
-Este projeto foi desenvolvido seguindo as orientações e a estrutura base disponibilizada pelo Prof. Leandro Romualdo durante o curso de Data Science na FIAP.
